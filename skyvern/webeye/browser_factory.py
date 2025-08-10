@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 import aiofiles
 import psutil
 import structlog
-from playwright.async_api import BrowserContext, ConsoleMessage, Download, Page, Playwright
+from patchright.async_api import BrowserContext, ConsoleMessage, Download, Page, Playwright
 from pydantic import BaseModel, PrivateAttr
 
 from skyvern.config import settings
@@ -191,10 +191,10 @@ class BrowserContextFactory:
                 LOG.error("Error constructing extension paths", error=str(e))
 
         browser_args = [
-            "--disable-blink-features=AutomationControlled",
-            "--disk-cache-size=1",
+            # "--disable-blink-features=AutomationControlled",
+            # "--disk-cache-size=1",
             "--start-maximized",
-            "--kiosk-printing",
+            # "--kiosk-printing",
         ]
 
         if cdp_port:
@@ -206,19 +206,19 @@ class BrowserContextFactory:
             LOG.info("Extensions added to browser args", extensions=joined_paths)
 
         args = {
-            "locale": settings.BROWSER_LOCALE,
+            # "locale": settings.BROWSER_LOCALE,
             "color_scheme": "no-preference",
             "args": browser_args,
-            "ignore_default_args": [
-                "--enable-automation",
-            ],
+            # "ignore_default_args": [
+            #     "--enable-automation",
+            # ],
             "record_har_path": har_dir,
-            "record_video_dir": video_dir,
+            # "record_video_dir": video_dir,
             "viewport": {
                 "width": settings.BROWSER_WIDTH,
                 "height": settings.BROWSER_HEIGHT,
             },
-            "extra_http_headers": extra_http_headers,
+            # "extra_http_headers": extra_http_headers,
         }
 
         if settings.ENABLE_PROXY:

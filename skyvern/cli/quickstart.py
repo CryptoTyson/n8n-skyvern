@@ -68,7 +68,7 @@ def quickstart(
             ) as progress:
                 progress.add_task("[bold blue]Installing Chromium browser...", total=None)
                 try:
-                    subprocess.run(["playwright", "install", "chromium"], check=True, capture_output=True, text=True)
+                    subprocess.run(["patchright", "install", "chromium"], check=True, capture_output=True, text=True)
                     console.print("✅ [green]Chromium installation complete.[/green]")
                 except subprocess.CalledProcessError as e:
                     console.print(f"[yellow]Warning: Failed to install Chromium: {e.stderr}[/yellow]")

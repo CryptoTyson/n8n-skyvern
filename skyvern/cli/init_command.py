@@ -124,7 +124,7 @@ def init(
             SpinnerColumn(), TextColumn("[progress.description]{task.description}"), transient=True, console=console
         ) as progress:
             progress.add_task("[bold blue]Downloading Chromium, this may take a moment...", total=None)
-            subprocess.run(["playwright", "install", "chromium"], check=True)
+            subprocess.run(["patchright", "install", "chromium"], check=True)
         console.print("✅ [green]Chromium installation complete.[/green]")
 
         console.print("\n🎉 [bold green]Skyvern setup complete![/bold green]")
@@ -148,5 +148,5 @@ def init_browser() -> None:
         SpinnerColumn(), TextColumn("[progress.description]{task.description}"), transient=True, console=console
     ) as progress:
         progress.add_task("[bold blue]Downloading Chromium, this may take a moment...", total=None)
-        subprocess.run(["playwright", "install", "chromium"], check=True)
+        subprocess.run(["patchright", "install", "chromium"], check=True)
     console.print("✅ [green]Chromium installation complete.[/green]")

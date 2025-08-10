@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any, Callable
 
-from playwright.async_api import Page
+from patchright.async_api import Page
 
 from skyvern.config import settings
 from skyvern.forge.sdk.api.files import download_file

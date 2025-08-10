@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 
 import structlog
-from playwright.async_api import async_playwright
+from patchright.async_api import async_playwright
 
 from skyvern.exceptions import MissingBrowserState
 from skyvern.forge import app

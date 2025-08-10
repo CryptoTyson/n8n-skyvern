@@ -5,7 +5,7 @@ from datetime import timedelta
 from typing import Dict, List
 
 import structlog
-from playwright.async_api import Frame, Page
+from patchright.async_api import Frame, Page
 
 from skyvern.config import settings
 from skyvern.constants import SKYVERN_ID_ATTR

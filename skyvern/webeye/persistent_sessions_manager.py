@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from math import floor
 
 import structlog
-from playwright._impl._errors import TargetClosedError
+from patchright._impl._errors import TargetClosedError
 
 from skyvern.config import settings
 from skyvern.exceptions import BrowserSessionNotRenewable, MissingBrowserAddressError

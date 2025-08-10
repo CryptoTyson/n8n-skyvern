@@ -2,7 +2,7 @@ import asyncio
 from enum import StrEnum
 
 import structlog
-from playwright.async_api import Page
+from patchright.async_api import Page
 
 from skyvern.forge.sdk.core.asyncio_helper import is_aio_task_running
 

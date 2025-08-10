@@ -1,7 +1,7 @@
 from typing import Any
 
 import structlog
-from playwright.async_api import Locator
+from patchright.async_api import Locator
 
 from skyvern.config import settings
 from skyvern.constants import TEXT_INPUT_DELAY, TEXT_PRESS_MAX_LENGTH

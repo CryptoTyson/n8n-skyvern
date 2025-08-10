@@ -8,8 +8,8 @@ from typing import Any
 
 import structlog
 from PIL import Image
-from playwright._impl._errors import TimeoutError
-from playwright.async_api import ElementHandle, Frame, Page
+from patchright._impl._errors import TimeoutError
+from patchright.async_api import ElementHandle, Frame, Page
 
 from skyvern.constants import PAGE_CONTENT_TIMEOUT, SKYVERN_DIR
 from skyvern.exceptions import FailedToTakeScreenshot

@@ -12,8 +12,8 @@ from typing import Any, Tuple, cast
 import httpx
 import structlog
 from openai.types.responses.response import Response as OpenAIResponse
-from playwright._impl._errors import TargetClosedError
-from playwright.async_api import Page
+from patchright._impl._errors import TargetClosedError
+from patchright.async_api import Page
 
 from skyvern import analytics
 from skyvern.config import settings

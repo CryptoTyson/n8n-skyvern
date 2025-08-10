@@ -10,7 +10,7 @@ from typing import Any, Awaitable, Callable, List
 
 import pyotp
 import structlog
-from playwright.async_api import FileChooser, Frame, Locator, Page, TimeoutError
+from patchright.async_api import FileChooser, Frame, Locator, Page, TimeoutError
 from pydantic import BaseModel
 
 from skyvern.config import settings

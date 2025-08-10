@@ -7,7 +7,7 @@ from typing import Any
 
 import httpx
 import structlog
-from playwright.async_api import Page
+from patchright.async_api import Page
 from sqlalchemy.exc import OperationalError
 
 from skyvern.config import settings

@@ -7,8 +7,8 @@ from enum import StrEnum
 from typing import Any, Awaitable, Callable, Self
 
 import structlog
-from playwright._impl._errors import TimeoutError
-from playwright.async_api import ElementHandle, Frame, Locator, Page
+from patchright._impl._errors import TimeoutError
+from patchright.async_api import ElementHandle, Frame, Locator, Page
 from pydantic import BaseModel, PrivateAttr
 
 from skyvern.config import settings

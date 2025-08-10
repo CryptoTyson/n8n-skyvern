@@ -1,6 +1,6 @@
 from typing import Any
 
-from playwright.async_api import async_playwright
+from patchright.async_api import async_playwright
 
 from skyvern.core.code_generations.skyvern_page import RunContext, SkyvernPage
 from skyvern.forge.sdk.core import skyvern_context

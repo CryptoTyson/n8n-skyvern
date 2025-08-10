@@ -47,8 +47,8 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     PORT: int = 8000
     ALLOWED_ORIGINS: list[str] = ["*"]
-    BLOCKED_HOSTS: list[str] = ["localhost"]
-    ALLOWED_HOSTS: list[str] = []
+    BLOCKED_HOSTS: list[str] = [""]
+    ALLOWED_HOSTS: list[str] = ["*"]
 
     # Format: "http://<username>:<password>@host:port, http://<username>:<password>@host:port, ...."
     HOSTED_PROXY_POOL: str = ""

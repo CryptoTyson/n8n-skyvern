@@ -17,12 +17,16 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - my-shared-network
   skyvern:
-    image: public.ecr.aws/skyvern/skyvern:latest
+    build: .
     restart: on-failure
     env_file:
       - .env
     # comment out if you want to externally call skyvern API
+    networks:
+      - my-shared-network
     ports:
       - 8000:8000
       - 9222:9222 # for cdp browser forwarding
@@ -33,8 +37,8 @@ services:
       - ./log:/data/log
       - ./.streamlit:/app/.streamlit
       # Uncomment the following two lines if you want to connect to any local changes
-      # - ./skyvern:/app/skyvern
-      # - ./alembic:/app/alembic
+      - ./skyvern:/app/skyvern
+      - ./alembic:/app/alembic
     environment:
       - DATABASE_STRING=postgresql+psycopg://skyvern:skyvern@postgres:5432/skyvern
       - BROWSER_TYPE=chromium-headful
@@ -54,10 +58,10 @@ services:
     # - OPENAI_API_KEY=<your_openai_key>
     #  Gemini Support:
     # Gemini is a new LLM provider that is currently in beta. You can use it by uncommenting the following lines and filling in your Gemini API key.
-    # - LLM_KEY=GEMINI
-    # - ENABLE_GEMINI=true
-    # - GEMINI_API_KEY=YOUR_GEMINI_KEY
-    # - LLM_KEY=GEMINI_2.5_PRO_PREVIEW_03_25
+      - LLM_KEY=GEMINI
+      - ENABLE_GEMINI=true
+      - GEMINI_API_KEY=AIzaSyDa2dIQZiMELxEyT5l6SAzlgzHLof4OY-o
+      - LLM_KEY=GEMINI_2.5_FLASH
     # If you want to use other LLM provider, like azure and anthropic:
     # - ENABLE_ANTHROPIC=true
     # - LLM_KEY=ANTHROPIC_CLAUDE3.5_SONNET
@@ -133,6 +137,8 @@ services:
   skyvern-ui:
     image: public.ecr.aws/skyvern/skyvern-ui:latest
     restart: on-failure
+    networks:
+      - my-shared-network
     ports:
       - 8080:8080
       - 9090:9090
@@ -143,7 +149,11 @@ services:
       - ./.streamlit:/app/.streamlit
     env_file:
       - skyvern-frontend/.env
-    environment: {}
+    environment: 
+      - VITE_API_BASE_URL=http://localhost:8000/api/v1
+      - VITE_WSS_BASE_URL=ws://localhost:8000/api/v1
+      - VITE_ARTIFACT_API_BASE_URL=http://localhost:9090
+      - VITE_SKYVERN_API_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjQ4OTk3NDg2MzMsInN1YiI6Im9fNDI1NjU0NTk1ODQyNjgzMDIwIn0.AbyVLd8mSCN7S0IRHtn-UKRASoDkA0YAQ2WxNbhpZnc
     #  - VITE_ENABLE_CODE_BLOCK=true
     # if you want to run skyvern on a remote server,
     # you need to change the host in VITE_WSS_BASE_URL and VITE_API_BASE_URL to match your server ip
@@ -153,8 +163,11 @@ services:
     #   A route for the artifact API: artifact.yourdomain.com -> localhost:9090 (maybe not needed)
     # - VITE_WSS_BASE_URL=ws://localhost:8000/api/v1
     #   - VITE_ARTIFACT_API_BASE_URL=http://localhost:9090
-    #   - VITE_API_BASE_URL=http://localhost:8000/api/v1
     #   - VITE_SKYVERN_API_KEY=<get this from "settings" in the Skyvern UI>
     depends_on:
       skyvern:
         condition: service_healthy
+
+networks:
+  my-shared-network:
+    external: true
